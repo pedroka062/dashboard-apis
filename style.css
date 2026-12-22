@@ -1,0 +1,151 @@
+/* Reset básico e variáveis de cores (Tema Claro padrão) */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --secondary: #475569;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --input-bg: #ffffff;
+}
+
+/* Variáveis sobrescritas quando a classe .dark-mode está ativa no body */
+body.dark-mode {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #3b82f6;
+    --secondary: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --input-bg: #0f172a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Cabeçalho com Flexbox */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s, background-color 0.3s;
+}
+
+button.btn-secundario {
+    background-color: var(--secondary);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Layout responsivo com CSS Grid */
+.dashboard-grid {
+    display: grid;
+    /* Cria colunas automáticas de no mínimo 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Estilização dos Cards */
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: background-color 0.3s;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 10px;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    border-radius: 6px;
+}
+
+.loading {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.erro {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* Imagens dentro dos cards (Pokémon e cachorro) */
+.card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card img.pokemon {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    align-self: center;
+}
+
+/* Seletor de cidade do card de clima */
+select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    border-radius: 6px;
+}
